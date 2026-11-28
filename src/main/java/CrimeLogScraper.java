@@ -5,6 +5,7 @@ import org.jsoup.nodes.Element;
 
 import java.io.*;
 
+import java.net.http.HttpTimeoutException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 public class CrimeLogScraper {
 
     public static void main(String[] args) {
-        String mainUrl = "https://www.purdue.edu/ehps/police/statistics-policies/daily-crime-log.php";
+        String mainUrl = "https://www.purdue.edu/ehps/police/statistics-policies/daily-crime-log-archives/111626-daily-crime-log.php";
 
         ArrayList <Elements> dates = new ArrayList <>();
         ArrayList <String> datesString = new ArrayList <>();
@@ -120,6 +121,12 @@ public class CrimeLogScraper {
                         }
                     } catch (FileNotFoundException e) {
                         System.out.println("Cannot write to savedCrimeLog.txt");
+                    }
+
+                    try {
+                        CrimeLogSender.sendMostRecentCrimeLog("savedCrimeLog.txt");
+                    } catch (Exception e) {
+                        System.out.println("An error sending the email has occured" + e.getMessage());
                     }
                 }
             }
