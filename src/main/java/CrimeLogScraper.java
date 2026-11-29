@@ -96,8 +96,11 @@ public class CrimeLogScraper {
                     if (!(isEmpty)) {
                         try {
                             newDate = targetedDay.format(formatter);
-                            if (targetedDay.isAfter(today) || newDate.equals(line)) {
+                            if (targetedDay.isAfter(today)) {
                                 continue;
+                            } else if (newDate.equals(line)) {
+                                brake = true;
+                                break;
                             }
                         } catch (NullPointerException e) {
                             System.out.println("line was null");
