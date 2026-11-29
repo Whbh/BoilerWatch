@@ -13,6 +13,11 @@ import java.io.IOException;
 
 public class CrimeLogSender {
     public static void sendMostRecentCrimeLog(String file) {
+
+        /*
+        Used angus Mail to streamline sending an email with savedCrimeLog.txt for users.
+         */
+
         Properties config = new Properties();
         try (FileInputStream getInfo = new FileInputStream("config.properties")) {
             config.load(getInfo);
