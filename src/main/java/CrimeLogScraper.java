@@ -112,6 +112,9 @@ public class CrimeLogScraper {
                         for (int k = 0; k < dates.size(); k++) {
                             if (dates.get(k).text().contains(newDate)) {
                                 blockByDate = datesLocation.get(k);
+                                if (blockByDate.select("tbody tr").isEmpty()) {
+                                    break;
+                                }
                                 theDate = dates.get(k);
                                 change = true;
                                 brake = true;
@@ -133,31 +136,33 @@ public class CrimeLogScraper {
                 if (blockByDate != null) {
                     Elements table = blockByDate.select("tbody tr");
                     String date = theDate.toString();
-                    System.out.println(date.substring(4, date.length() - 5));
-                    try (PrintWriter pw = new PrintWriter(new FileOutputStream("savedCrimeLog.txt"))) {
-                        pw.println(date.substring(4, date.length() - 5));
+                    if (!(table.isEmpty())) {
+                        System.out.println(date.substring(4, date.length() - 5));
+                        try (PrintWriter pw = new PrintWriter(new FileOutputStream("savedCrimeLog.txt"))) {
+                            pw.println(date.substring(4, date.length() - 5));
 
-                        for (int i = 0; i < table.size(); i++) {
-                            Elements cells = table.get(i).select("td");
-                            if (cells.isEmpty()) {
-                                continue;
+                            for (int i = 0; i < table.size(); i++) {
+                                Elements cells = table.get(i).select("td");
+                                if (cells.isEmpty()) {
+                                    continue;
+                                }
+
+                                String row = cells.get(0).text() + " | " + cells.get(1).text() +
+                                        " | " + cells.get(2).text() + " | " + cells.get(3).text() +
+                                        " | " + cells.get(4).text();
+
+                                System.out.println(row);
+                                pw.println(row);
                             }
-
-                            String row = cells.get(0).text() + " | " + cells.get(1).text() +
-                                    " | " + cells.get(2).text() + " | " + cells.get(3).text() +
-                                    " | " + cells.get(4).text();
-
-                            System.out.println(row);
-                            pw.println(row);
+                        } catch (FileNotFoundException e) {
+                            System.out.println("Cannot write to savedCrimeLog.txt");
                         }
-                    } catch (FileNotFoundException e) {
-                        System.out.println("Cannot write to savedCrimeLog.txt");
-                    }
 
-                    try {
-                        CrimeLogSender.sendMostRecentCrimeLog("savedCrimeLog.txt");
-                    } catch (Exception e) {
-                        System.out.println("An error sending the email has occured" + e.getMessage());
+                        try {
+                            CrimeLogSender.sendMostRecentCrimeLog("savedCrimeLog.txt");
+                        } catch (Exception e) {
+                            System.out.println("An error sending the email has occured" + e.getMessage());
+                        }
                     }
                 }
             }

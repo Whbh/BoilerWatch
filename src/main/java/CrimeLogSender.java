@@ -65,7 +65,8 @@ public class CrimeLogSender {
             message.setContent(multipart);
             Transport.send(message);
 
-            System.out.println("Hit");
+            System.out.println(" ");
+            System.out.println("Email Sent!");
 
         } catch (MessagingException | IOException e) {
             e.printStackTrace();
