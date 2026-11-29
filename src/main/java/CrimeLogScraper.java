@@ -5,17 +5,43 @@ import org.jsoup.nodes.Element;
 
 import java.io.*;
 
-import java.net.http.HttpTimeoutException;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 public class CrimeLogScraper {
+    public static void main(String[] args) throws Exception {
 
-    public static void main(String[] args) {
+    /*
+    Scheduler for the whole project that sends the email and scrapes the website at 5 AM
+     */
+        while (true) {
+            LocalDateTime rightNow = LocalDateTime.now();
+            LocalDateTime nextTimeToFire = rightNow.toLocalDate().atTime(5, 0);
+            if (!(nextTimeToFire.isBefore(rightNow))) {
+                nextTimeToFire = nextTimeToFire.plusDays(1);
+            }
+            Thread.sleep(Duration.between(nextTimeToFire, rightNow).toMillis());
+
+            try {
+                CrimeLogScraper.runDailyUpdate();
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+    }
+
+    public static void runDailyUpdate() {
         String mainUrl = "https://www.purdue.edu/ehps/police/statistics-policies/daily-crime-log.php";
+
+        /*
+        Using Elements and element to specifically store HTML elements that will be used to refer to specific sub
+        elements on the website.
+        */
 
         ArrayList <Elements> dates = new ArrayList <>();
         ArrayList <String> datesString = new ArrayList <>();
@@ -23,7 +49,6 @@ public class CrimeLogScraper {
 
         LocalDate today = LocalDate.now();
         LocalDate targetedDay = LocalDate.now();
-        //LocalDate today = LocalDate.of(2026, 11, 18);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy");
         String newDate = targetedDay.format(formatter);
 
@@ -49,14 +74,16 @@ public class CrimeLogScraper {
             try (BufferedReader br = new BufferedReader(new FileReader("savedCrimeLog.txt"))) {
                 String line = br.readLine();
 
-                //System.out.println(line);
+                /*
+                The reason for this big loop is to filter for the most recent crime log.
+                */
+
                 for (int i = 0; i < dates.size(); i++) {
                     if (brake) {
                         break;
                     }
                     if (!(dates.get(i).isEmpty())) {
                         try {
-                            //System.out.println(datesString.get(i));
                             targetedDay = LocalDate.parse(datesString.get(i), formatter);
                             isEmpty = false;
                         } catch (DateTimeParseException e) {
@@ -97,6 +124,10 @@ public class CrimeLogScraper {
                 System.out.println("Cannot open savedCrimeLog.txt.");
                 return;
             }
+
+            /*
+            Loop bellow used to print to the savedCrimeLog.txt file.
+            */
 
             if (change) {
                 if (blockByDate != null) {
