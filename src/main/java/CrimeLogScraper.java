@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class CrimeLogScraper {
 
     public static void main(String[] args) {
-        String mainUrl = "https://www.purdue.edu/ehps/police/statistics-policies/daily-crime-log-archives/111626-daily-crime-log.php";
+        String mainUrl = "https://www.purdue.edu/ehps/police/statistics-policies/daily-crime-log.php";
 
         ArrayList <Elements> dates = new ArrayList <>();
         ArrayList <String> datesString = new ArrayList <>();
