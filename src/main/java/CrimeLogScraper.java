@@ -47,7 +47,7 @@ public class CrimeLogScraper {
         ArrayList <String> datesString = new ArrayList <>();
         ArrayList <Element> datesLocation = new ArrayList <>();
 
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.of(2026, 11, 18);
         LocalDate targetedDay = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy");
         String newDate = targetedDay.format(formatter);
