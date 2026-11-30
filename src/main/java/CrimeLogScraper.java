@@ -16,19 +16,10 @@ import java.util.ArrayList;
 public class CrimeLogScraper {
     public static void main(String[] args) throws Exception {
 
-        while (true) {
-            LocalDateTime rightNow = LocalDateTime.now();
-            LocalDateTime nextTimeToFire = rightNow.toLocalDate().atTime(5, 0);
-            if (!(nextTimeToFire.isBefore(rightNow))) {
-                nextTimeToFire = nextTimeToFire.plusDays(1);
-            }
-            Thread.sleep(Duration.between(nextTimeToFire, rightNow).toMillis());
-
-            try {
-                CrimeLogScraper.runDailyUpdate();
-            } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
-            }
+        try {
+            CrimeLogScraper.runDailyUpdate();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
         }
 
     }
