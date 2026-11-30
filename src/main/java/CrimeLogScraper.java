@@ -16,23 +16,12 @@ import java.util.ArrayList;
 public class CrimeLogScraper {
     public static void main(String[] args) throws Exception {
 
-    /*
-    Scheduler for the whole project that sends the email and scrapes the website at 5 AM
-     */
-        while (true) {
-            LocalDateTime rightNow = LocalDateTime.now();
-            LocalDateTime nextTimeToFire = rightNow.toLocalDate().atTime(5, 0);
-            if (!(nextTimeToFire.isBefore(rightNow))) {
-                nextTimeToFire = nextTimeToFire.plusDays(1);
-            }
-            Thread.sleep(Duration.between(nextTimeToFire, rightNow).toMillis());
-
             try {
                 CrimeLogScraper.runDailyUpdate();
             } catch (Exception e) {
                 System.out.println("Error: " + e.getMessage());
             }
-        }
+
     }
 
     public static void runDailyUpdate() {
@@ -47,7 +36,7 @@ public class CrimeLogScraper {
         ArrayList <String> datesString = new ArrayList <>();
         ArrayList <Element> datesLocation = new ArrayList <>();
 
-        LocalDate today = LocalDate.of(2026, 11, 18);
+        LocalDate today = LocalDate.now();
         LocalDate targetedDay = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy");
         String newDate = targetedDay.format(formatter);
