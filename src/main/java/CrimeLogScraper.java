@@ -16,11 +16,11 @@ import java.util.ArrayList;
 public class CrimeLogScraper {
     public static void main(String[] args) throws Exception {
 
-            try {
-                CrimeLogScraper.runDailyUpdate();
-            } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
-            }
+        try {
+            CrimeLogScraper.runDailyUpdate();
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
     }
 
